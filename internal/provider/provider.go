@@ -96,7 +96,7 @@ var registry = map[domain.ProviderID]Provider{
 	},
 	domain.Agy: base{
 		id: domain.Agy, name: "Antigravity CLI",
-		models: []string{"gemini-4-hydrogen", "gemini-4-carbon", "gemini-4-neon"},
+		models: []string{"gemini-4-hydrogen-low", "gemini-4-carbon-low", "gemini-4-neon-low"},
 		binEnv: "AGY_BIN", script: armAgy,
 	},
 }

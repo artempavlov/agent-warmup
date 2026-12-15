@@ -43,7 +43,7 @@ var defaultsByID = map[domain.ProviderID]providerDefaults{
 	domain.Kimi:     {"~/.kimi-code/bin/kimi", "kimi-code/kimi-for-coding", 85},
 	domain.Opencode: {"~/.opencode/bin/opencode", "opencode-go/deepseek-v4-flash", 85},
 	domain.Minimax:  {"~/.opencode/bin/opencode", "minimax-coding-plan/MiniMax-M2.7", 85},
-	domain.Agy:      {"~/.local/bin/agy", "gemini-4-hydrogen", 85},
+	domain.Agy:      {"~/.local/bin/agy", "gemini-4-hydrogen-low", 85},
 }
 
 // Defaults is the documented starting configuration: every provider present

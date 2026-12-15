@@ -7,7 +7,7 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:${P
 
 AGY_BIN="${AGY_BIN:-$HOME/.local/bin/agy}"
 WARMUP_BIN="${WARMUP_BIN:-$AGY_BIN}"
-MODEL="${WARMUP_MODEL:-gemini-4-hydrogen}"
+MODEL="${WARMUP_MODEL:-gemini-4-hydrogen-low}"
 PROMPT="${WARMUP_PROMPT:-reply with only the word: ok}"
 WARMUP_HOME="${WARMUP_HOME:-$HOME/.agent-warmup}"
 WORKDIR="${WARMUP_WORKDIR:-$WARMUP_HOME/workdir}"
@@ -22,8 +22,8 @@ log() { printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" | tee -a "$LOG" >
 [ -x "$WARMUP_BIN" ] || { log "ERROR: agy is not executable at $WARMUP_BIN. Run: agent-warmup detect --apply"; exit 1; }
 log "START agy (model=$MODEL workdir=$WORKDIR)"
 set +e
-(cd "$WORKDIR" && "$WARMUP_BIN" --print --sandbox --disable-slash-commands \
-  --print-timeout 120s --model "$MODEL" "$PROMPT") > "$CAPTURE" 2>&1
+(cd "$WORKDIR" && "$WARMUP_BIN" --sandbox --disable-slash-commands \
+  --print-timeout 120s --model "$MODEL" --print="$PROMPT") > "$CAPTURE" 2>&1
 STATUS=$?
 set -e
 

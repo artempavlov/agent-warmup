@@ -79,7 +79,7 @@ Every provider uses `work_start = 8` and `work_end = 23`. Only Claude starts ena
 | `kimi` | `~/.kimi-code/bin/kimi` | `kimi-code/kimi-for-coding` | 85 |
 | `opencode` | `~/.opencode/bin/opencode` | `opencode-go/deepseek-v4-flash` | 85 |
 | `minimax` | `~/.opencode/bin/opencode` | `minimax-coding-plan/MiniMax-M2.7` | 85 |
-| `agy` | `~/.local/bin/agy` | `gemini-4-hydrogen` | 85 |
+| `agy` | `~/.local/bin/agy` | `gemini-4-hydrogen-low` | 85 |
 
 ## Validation
 

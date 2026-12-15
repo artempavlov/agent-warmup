@@ -10,7 +10,7 @@ agent-warmup supports seven providers. Claude is enabled by default. Every other
 | `kimi` | Kimi Code | `kimi -p` | local five-hour estimate | `kimi-code/kimi-for-coding` |
 | `opencode` | OpenCode Go | `opencode run` | live weekly cost from `opencode stats`, local session estimate | `opencode-go/deepseek-v4-flash` |
 | `minimax` | MiniMax Token Plan | `opencode run` with the MiniMax provider | local five-hour estimate | `minimax-coding-plan/MiniMax-M2.7` |
-| `agy` | Antigravity CLI | `agy --print --sandbox` | local five-hour estimate | `gemini-4-hydrogen` |
+| `agy` | Antigravity CLI | `agy --sandbox --print="…"` | local five-hour estimate | `gemini-4-hydrogen-low` |
 
 ## Contents
 

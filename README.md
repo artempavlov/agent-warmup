@@ -22,6 +22,41 @@ Every warmup uses real quota. Enable only the plans whose reset time you want to
 
 ## Install
 
+### Docker Compose (Codex and Antigravity)
+
+```bash
+install -d -m 0700 data   # must be writable by UID 1000 (the container user)
+docker compose up -d --build
+```
+
+The worker publishes no ports and uses the official CLIs inside the container.
+`./data` stores both CLI logins, runtime configuration and logs. Keep it private.
+The worker creates `data/.agent-warmup/config.toml` with every provider disabled
+on first start. Set `TZ` in `.env` before startup if the schedule should use a
+timezone other than UTC.
+
+Sign in to the providers you want to enable, then enable each after login:
+
+```bash
+docker compose exec warmup codex login --device-auth
+docker compose exec warmup agy login --no-browser
+docker compose exec warmup agent-warmup provider codex enable
+docker compose exec warmup agent-warmup provider agy enable
+```
+
+The worker reads config on startup and every quarter hour; no in-container
+`agent-warmup start` is needed. Adjust models and working hours in
+`data/.agent-warmup/config.toml`. Google window timing is estimated from the
+last successful warmup, not from a live quota reading. To inspect or stop the worker:
+
+```bash
+docker compose logs warmup
+docker compose exec warmup agent-warmup logs
+docker compose stop warmup
+```
+
+### Native install
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/d0whc3r/agent-warmup/main/install.sh | bash
 ```

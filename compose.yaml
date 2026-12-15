@@ -1,0 +1,14 @@
+services:
+  warmup:
+    build: .
+    image: agent-warmup:local
+    init: true
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - type: bind
+        source: ./data
+        target: /home/node
+        bind:
+          create_host_path: false
